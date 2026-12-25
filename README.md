@@ -1,24 +1,81 @@
-# discPrint
+<p align="center">
+  <img src="assets/banner.png" alt="discPrint: design and print CD labels and jewel case inserts" width="100%">
+</p>
 
-CD disc printing software for HERMA and Labels4U printing paper. Design and print disc labels and jewel case inserts.
+<p align="center">
+  <a href="https://github.com/JesseOSteele/discPrint/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/JesseOSteele/discPrint?include_prereleases&color=0a6cff&label=release"></a>
+  <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-0a6cff"></a>
+</p>
+
+discPrint is a small app for making your own CD labels and jewel case inserts on HERMA and Labels4U paper.
+Pick a theme, add your pictures and track list, then save a PDF to print.
+It is free software. Your designs stay on your own computer.
+
+<p align="center">
+  <img src="docs/discs.png" alt="Designing a disc label with the Festive theme" width="49%">
+  <img src="docs/case.png" alt="The whole case insert sheet" width="49%">
+</p>
+<p align="center">
+  <img src="docs/case-dark.png" alt="A front insert, in dark mode" width="49%">
+  <img src="docs/phone.png" alt="On a narrow screen" width="23%">
+</p>
+
+## What it does
+
+- **Disc labels.** Two per A4 sheet, with a different design on each if you like. Print just one to use up a part-used sheet.
+- **Case inserts.** Front, back with track list, and your own text down both sides.
+- **Themes.** Nine to start from, restyling the discs and case in one tap.
+- **Your own style.** Fonts (including your own TTF, OTF or WOFF files), sizes, colours, patterns and pictures. Drag text to move it.
+- **Saved designs.** Keep them in the app, or download a backup file to move to another computer.
+- **Alignment.** A test page and millimetre nudges for printers that are a little off.
 
 ## Paper
-- Labels4U 117 mm CD labels (2 per A4 sheet)
-- Herma 5036 jewel case inlays (151 x 118 mm)
+
+| For | Paper |
+| --- | --- |
+| Disc labels | Labels4U CD/DVD labels, 117 mm with 17 mm centre, 2 per A4 sheet |
+| Case inserts | HERMA 5036 jewel case inlay card, 151 x 118 mm |
+
+> **Early testing:** the positions on the sheet haven't been checked against real paper yet.
+> Print the test page on plain paper first.
+
+## Get it
+
+Download the newest version from the [Releases page](https://github.com/JesseOSteele/discPrint/releases).
+
+| You have | Download |
+| --- | --- |
+| Windows 10 or 11 | `discPrint-…-win-x64.exe` |
+| Intel Mac | `discPrint-…-mac-x64.dmg` |
+| Linux (64-bit Intel or AMD) | `discPrint-…-linux-x86_64.AppImage` |
+
+**Opening the app the first time.** The apps aren't signed, so Windows and macOS are cautious about them.
+
+- **Windows:** if you see "Windows protected your PC", click **More info**, then **Run anyway**.
+- **Mac:** try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+- **Linux:** run `chmod +x discPrint-*.AppImage`, then open it.
 
 ## Printing
-Save the PDF, then print at 100% / Actual size with borderless printing off.
-Use the test page under Print to check alignment first. Positions are still being checked against real sheets.
 
-## Install (pre-release)
-The apps are not code signed.
-- macOS (Intel): open the app once, then go to System Settings > Privacy & Security > Open Anyway.
-- Windows: on the SmartScreen warning choose More info > Run anyway.
-- Linux: `chmod +x discPrint-*.AppImage` and run it.
+1. Click **Save PDF** and open the file.
+2. Print at **100% / Actual size** with borderless printing turned off.
+3. If it's out, open the **Print** tab, save the test page and enter how far to move.
 
-## Run from source
-    npm ci
-    npm start
+## Contributing
+
+Issues and pull requests are welcome. To run it from source you need Node.js:
+
+```bash
+npm ci
+npm start       # run the app
+npm run dist    # build for the computer you're on
+```
+
+To make a release, change `version` in `package.json`, then either push a matching tag or run **Build apps** on the
+Actions page. GitHub builds the three apps and publishes them as a pre-release.
 
 ## Licence
-GPL-3.0, see [LICENSE](LICENSE). The bundled fonts and jsPDF keep their own licences.
+
+Copyright (C) 2026 Jesse Steele. discPrint is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. See [LICENSE](LICENSE). The bundled fonts and jsPDF keep their own licences.
