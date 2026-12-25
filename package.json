@@ -1,7 +1,7 @@
 {
   "name": "discprint",
   "productName": "discPrint",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Design and print CD disc labels and jewel case inserts",
   "author": "Jesse",
   "license": "GPL-3.0-or-later",
