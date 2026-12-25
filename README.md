@@ -1,2 +1,2 @@
-# diskPrint
-CD Disk Printing software for HERMA printing paper
+# discPrint
+CD Disc Printing software for HERMA printing paper
