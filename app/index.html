@@ -50,9 +50,17 @@ input[type=file]{display:block;max-width:100%;font-size:13px;margin-top:4px}
 a{color:var(--accent)}
 p{margin:6px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stagewrap{padding:10px}.stage{height:34vh;padding:6px}}
+.ob{display:flex;align-items:center;gap:5px;font:600 12px/1 inherit;font-family:inherit;color:var(--accent);background:none;border:0;border-radius:4px;padding:0;margin:0 0 3px;cursor:pointer}
+.ob svg{width:14px;height:14px}
+#obabout{border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;width:min(360px,calc(100vw - 32px));padding:20px}
+#obabout::backdrop{background:#0007}
+#obabout h2{margin:0;font-size:22px}#obabout p{margin:6px 0 12px;font-size:14px}
+#obabout a{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--accent);text-decoration:none}
+#obabout .x{display:block;margin:12px 0 0 auto}
 </style>
 <main>
-<header><h1>discPrint</h1><div class="actions"><button id="save">Save PDF</button><button class="primary" id="print">Print</button></div></header>
+<header><div><button type="button" class="ob" popovertarget="obabout" aria-label="openBench: about this app"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0a6cff"/><g fill="#fff"><rect x="212" y="136" width="88" height="104" rx="18"/><rect x="64" y="256" width="384" height="56" rx="18"/><rect x="108" y="300" width="44" height="124" rx="16"/><rect x="360" y="300" width="44" height="124" rx="16"/></g><g fill="#7db8ff"><circle cx="144" cy="188" r="52"/><path d="M372 128l62 115H306z"/><rect x="140" y="352" width="232" height="28" rx="10"/></g></svg>openBench</button><h1>discPrint</h1></div><div class="actions"><button id="save">Save PDF</button><button class="primary" id="print">Print</button></div></header>
+<dialog id="obabout" popover aria-labelledby="obname"><h2 id="obname">discPrint</h2><p>Part of openBench: free, open-source tools from one workshop. <span id="obver"></span><br>GPL-3.0-or-later</p><a href="https://jesseosteele.github.io/openBench/" target="_blank" rel="noopener">See all openBench apps</a><a href="https://github.com/JesseOSteele/jobBench" target="_blank" rel="noopener">jobBench: repair job tracker</a><a href="https://github.com/JesseOSteele/wayPrint" target="_blank" rel="noopener">wayPrint: wayfinding signs and labels</a><a href="https://github.com/JesseOSteele/discPrint" target="_blank" rel="noopener">Source code</a><a href="https://github.com/JesseOSteele/discPrint/issues" target="_blank" rel="noopener">Report a problem</a><button type="button" class="x" popovertarget="obabout" popovertargetaction="hide">Close</button></dialog>
 <div class="seg"><button id="mDisc">Discs</button><button id="mCase">Case</button></div>
 <p id="status" role="status"></p>
 <div class="grid">
@@ -69,6 +77,7 @@ p{margin:6px 0;color:var(--muted);font-size:13px}
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/templates.js"></script>
 <script>
+document.getElementById('obver').textContent=window.APP_VERSION?'Version '+window.APP_VERSION+'.':'';
 const $=id=>document.getElementById(id);
 const FONTS=['Helvetica','Georgia','Courier New','Montserrat','Oswald','Bebas Neue','Merriweather','Lobster','Pacifico','Caveat','Permanent Marker','Special Elite','Press Start 2P'];
 const T=(text,size,x,y,o)=>Object.assign({text,font:'Montserrat',size,colour:'#ffffff',bold:true,x,y,align:'center',shadow:true},o);

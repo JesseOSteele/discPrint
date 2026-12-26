@@ -30,3 +30,6 @@ const templates = fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort
   return { name: t.name, design: t.design };
 });
 fs.writeFileSync(path.join(out, 'templates.js'), `window.TEMPLATES = ${JSON.stringify(templates)};\n`);
+
+// The version shown under the openBench button.
+fs.appendFileSync(path.join(out, 'templates.js'), `window.APP_VERSION = ${JSON.stringify(require('../package.json').version)};\n`);

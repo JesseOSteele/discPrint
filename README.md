@@ -12,8 +12,7 @@
   <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#printing"><b>Printing</b></a> &nbsp;·&nbsp;
   <a href="#templates"><b>Templates</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/JesseOSteele/jobBench"><b>jobBench</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/JesseOSteele/wayPrint"><b>wayPrint</b></a>
+  <a href="https://jesseosteele.github.io/openBench/"><b>openBench</b></a>
 </p>
 
 discPrint is a small app for making your own CD labels and jewel case inserts on HERMA and Labels4U paper.
@@ -114,6 +113,7 @@ GNU General Public License as published by the Free Software Foundation, either 
 (at your option) any later version. See [LICENSE](LICENSE). The bundled fonts and jsPDF keep their own licences.
 
 <p align="center">
-  <a href="https://github.com/JesseOSteele/jobBench"><img src="assets/also-jobbench.png" alt="Also from me: jobBench, a tracker for repair jobs, parts, time and pay" width="100%"></a>
-  <a href="https://github.com/JesseOSteele/wayPrint"><img src="assets/also-wayprint.png" alt="Also from me: wayPrint, design and print wayfinding signs and labels" width="100%"></a>
+  <a href="https://jesseosteele.github.io/openBench/"><img src="assets/openbench.png" alt="discPrint is part of openBench. See all the apps." width="100%"></a>
+  <a href="https://github.com/JesseOSteele/jobBench"><img src="assets/also-jobbench.png" alt="Also in openBench: jobBench, repair job tracker" width="100%"></a>
+  <a href="https://github.com/JesseOSteele/wayPrint"><img src="assets/also-wayprint.png" alt="Also in openBench: wayPrint, wayfinding signs and labels" width="100%"></a>
 </p>
