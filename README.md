@@ -28,6 +28,7 @@ It is free software. Your designs stay on your own computer.
 - **Templates.** Anniversary Disc: title, date, a framed photo and your track list.
 - **Your own style.** Fonts (including your own TTF, OTF or WOFF files), sizes, colours, patterns and pictures. Drag text to move it.
 - **Saved designs.** Keep them in the app, or download a backup file to move to another computer.
+- **Printing.** Print straight from the desktop app, or save a PDF.
 - **Alignment.** A test page and millimetre nudges for printers that are a little off.
 
 ## Paper
@@ -58,9 +59,21 @@ Download the newest version from the [Releases page](https://github.com/JesseOSt
 
 ## Printing
 
-1. Click **Save PDF** and open the file.
-2. Print at **100% / Actual size** with borderless printing turned off.
+1. In the desktop app, click **Print**. Or click **Save PDF** and print the file.
+2. Print at **100% / Actual size** on A4 with borderless printing turned off.
 3. If it's out, open the **Print** tab, save the test page and enter how far to move.
+
+## Share a template
+
+1. Design it, swapping any names, dates and songs for placeholders.
+2. Open **Saved**, name it and click **Save template file**.
+3. Click **Submit it on GitHub** and attach the file.
+
+Accepted templates appear in a later release. See [templates](templates/README.md).
+
+## Also from me
+
+[JobBench](https://github.com/JesseOSteele/JobBench) is a small, private tracker for repair and making jobs: clients, parts, time and pay.
 
 ## Contributing
 

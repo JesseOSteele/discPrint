@@ -21,3 +21,12 @@ for (const name of fonts) {
   }
 }
 fs.writeFileSync(path.join(out, 'fonts.css'), css);
+
+// Bundles everything in templates/ so the app can list it.
+const folder = path.join(root, 'templates');
+const templates = fs.readdirSync(folder).filter((f) => f.endsWith('.json')).sort().map((f) => {
+  const t = JSON.parse(fs.readFileSync(path.join(folder, f), 'utf8'));
+  if (typeof t.name !== 'string' || typeof t.design !== 'object') throw new Error(`templates/${f} is not a discPrint template`);
+  return { name: t.name, design: t.design };
+});
+fs.writeFileSync(path.join(out, 'templates.js'), `window.TEMPLATES = ${JSON.stringify(templates)};\n`);

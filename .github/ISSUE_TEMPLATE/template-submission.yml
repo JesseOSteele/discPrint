@@ -1,0 +1,26 @@
+name: Submit a template
+description: Offer a disc and case design for a future release
+title: "Template: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Template name
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Template file
+      description: Drag in the .json file you saved from discPrint. A screenshot helps too.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: It has no personal details (names, addresses, photos of people).
+          required: true
+        - label: I made it, and I'm happy for it to be shared under GPL-3.0-or-later.
+          required: true

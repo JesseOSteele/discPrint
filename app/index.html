@@ -14,6 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 var(--ui)}
 main{max-width:1040px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.actions{display:flex;gap:8px}
 h1{font-size:28px;margin:0;letter-spacing:-.02em}
 h2{font-size:17px;margin:20px 0 6px}h2:first-child{margin-top:0}
 button{font:15px var(--ui);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
@@ -46,11 +47,12 @@ input[type=file]{display:block;max-width:100%;font-size:13px;margin-top:4px}
 .saved{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .saved img{width:44px;height:62px;object-fit:cover;background:#fff;border-radius:4px}
 .saved span{flex:1;min-width:0;overflow-wrap:anywhere}
+a{color:var(--accent)}
 p{margin:6px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stagewrap{padding:10px}.stage{height:34vh;padding:6px}}
 </style>
 <main>
-<header><h1>discPrint</h1><button class="primary" id="save">Save PDF</button></header>
+<header><h1>discPrint</h1><div class="actions"><button id="save">Save PDF</button><button class="primary" id="print">Print</button></div></header>
 <div class="seg"><button id="mDisc">Discs</button><button id="mCase">Case</button></div>
 <p id="status" role="status"></p>
 <div class="grid">
@@ -65,6 +67,7 @@ p{margin:6px 0;color:var(--muted);font-size:13px}
 </div>
 </main>
 <script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/templates.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const FONTS=['Helvetica','Georgia','Courier New','Montserrat','Oswald','Bebas Neue','Merriweather','Lobster','Pacifico','Caveat','Permanent Marker','Special Elite','Press Start 2P'];
@@ -280,7 +283,9 @@ const VIEW={
  themes(box){
   box.append(el('h2',{textContent:'Templates'}),el('p',{textContent:'A template sets the whole layout and replaces your words. Your pictures stay.'}));
   let sure=false;
-  box.append(el('div',{className:'row'},btn('Anniversary Disc',null,e=>{if(!sure){sure=true;e.target.textContent='Tap again to replace your words';return}
+  const shared=(window.TEMPLATES||[]).map(t=>btn(t.name,null,e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to replace your words';return}
+    S=merge(clone(DEF),t.design);build();say(t.name+' loaded.')}));
+  box.append(el('div',{className:'row'},...shared,btn('Anniversary Disc',null,e=>{if(!sure){sure=true;e.target.textContent='Tap again to replace your words';return}
     S=anniversary();mode='case';part.case='front';build();say('Anniversary Disc loaded. Edit the words under Text.')})),el('h2',{textContent:'Themes'}));
   box.append(el('p',{textContent:'A theme restyles the discs and case in one tap. Your words and pictures stay.'}));
   const g=el('div',{className:'themes'});
@@ -325,10 +330,17 @@ const VIEW={
       say('Saved. Saving under the same name replaces it.');fill()}
     catch(x){say("This browser wouldn't keep the design. Download a backup instead.")}},'primary'),
    btn('Download a backup',null,backup)));
-  const f=el('input',{type:'file',accept:'.json'});field(box,'Open a backup file',f);
-  f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text()),files={};for(const k in d.files)files[k]=await (await fetch(d.files[k])).blob();
+  const f=el('input',{type:'file',accept:'.json'});field(box,'Open a backup or template file',f);
+  f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text()),files={};
+      if(d.design){await openDesign({S:d.design,FILES:{...FILES}});say('Template opened.');return}for(const k in d.files)files[k]=await (await fetch(d.files[k])).blob();
       for(const name in d.fonts){const data=await (await fetch(d.fonts[name])).arrayBuffer();await addFont(name,data);tx('fonts','put',{id:name,data}).catch(()=>{})}
       await openDesign({S:d.S,FILES:files});say('Backup opened.')}catch(x){say("That file isn't a discPrint backup.")}};
+  const tn=el('input',{type:'text',placeholder:'e.g. Birthday Mix'});
+  box.append(el('h2',{textContent:'Share as a template'}),el('p',{textContent:'Templates are public. Swap names, dates and songs for placeholders first. Your words are included; pictures and font files are not.'}));
+  field(box,'Template name',tn);
+  box.append(el('div',{className:'row'},btn('Save template file',null,()=>{const name=tn.value.trim();if(!name){say('Give the template a name first.');return}
+      offer((name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my')+'-template.json',JSON.stringify({discprintTemplate:1,name,design:S},null,1))}),
+    el('a',{href:'https://github.com/JesseOSteele/discPrint/issues/new?template=template-submission.yml',target:'_blank',rel:'noopener',textContent:'Submit it on GitHub'})));
   box.append(el('h2',{textContent:'Your designs'}),list);
   async function fill(){
     let all=[];try{all=await tx('designs','getAll')}catch(x){}
@@ -345,7 +357,7 @@ const VIEW={
   if(mode==='disc')choose(box,'Labels to print (for part-used sheets)',S,'which',[['both','Both'],['top','Top only'],['bottom','Bottom only']]);
   else bind(box,'Front tear strip width, mm',SET,'strip','number',{min:0,max:40,step:.5});
   box.append(el('h2',{textContent:'Alignment'}),el('p',{textContent:'Print the test page on plain paper at 100% and hold it against a blank sheet at a window.'}),
-   el('div',{className:'row'},btn('Save test page',null,()=>save('test'))));
+   el('div',{className:'row'},btn('Print test page',null,()=>printSheet('test')),btn('Save test page',null,()=>save('test'))));
   const o=SET.off[mode],two=el('div',{className:'two'}),a=el('div'),b=el('div');
   bind(a,'Move right, mm',o,'x','number',{step:.5,min:-20,max:20});bind(b,'Move down, mm',o,'y','number',{step:.5,min:-20,max:20});two.append(a,b);box.append(two);
   box.append(el('p',{textContent:'If it printed 6 mm too low, enter -6 under Move down. Too far right, enter a minus number under Move right.'}));
@@ -380,7 +392,7 @@ addEventListener('resize',draw);
 async function offer(filename,data){
   const a=el('a',{href:URL.createObjectURL(new Blob([data])),download:filename});
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  say(filename.endsWith('.pdf')?'Choose where to save the PDF, then print it at 100% / Actual size.':'Choose where to save the backup.');
+  say(filename.endsWith('.pdf')?'Choose where to save the PDF, then print it at 100% / Actual size.':'Choose where to save the file.');
 }
 async function save(kind){
   if(!window.jspdf){say("The PDF tool didn't load. Check your connection and reopen the page.");return}
@@ -397,6 +409,16 @@ async function backup(){
   offer('discprint-design.json',JSON.stringify({S,files,fonts}));
 }
 $('save').onclick=()=>save('print');
+let printing=false;
+async function printSheet(kind){
+  if(printing)return;printing=true;say('Opening the print window…');
+  try{await fontsReady();const c=document.createElement('canvas');page(c,300,kind);
+    const r=await window.discPrintNative.print(c.toDataURL('image/jpeg',.94));
+    say(r.ok?'Sent to the printer.':/cancel/i.test(r.reason)?'Printing cancelled.':"Couldn't print. Save the PDF and print that instead.")}
+  catch(e){say("Couldn't print. Save the PDF and print that instead.")}
+  finally{printing=false}
+}
+$('print').onclick=()=>printSheet('print');
 build();
 (async()=>{
   try{for(const f of await tx('fonts','getAll'))await addFont(f.id,f.data).catch(()=>{});
