@@ -7,8 +7,16 @@
   <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-0a6cff"></a>
 </p>
 
+<p align="center">
+  <a href="#features"><b>Features</b></a> &nbsp;·&nbsp;
+  <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="#printing"><b>Printing</b></a> &nbsp;·&nbsp;
+  <a href="#templates"><b>Templates</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/JesseOSteele/jobBench"><b>jobBench</b></a>
+</p>
+
 discPrint is a small app for making your own CD labels and jewel case inserts on HERMA and Labels4U paper.
-Pick a theme, add your pictures and track list, then save a PDF to print.
+Pick a theme, add your pictures and track list, then print it or save a PDF.
 It is free software. Your designs stay on your own computer.
 
 <p align="center">
@@ -20,28 +28,24 @@ It is free software. Your designs stay on your own computer.
   <img src="docs/phone.png" alt="On a narrow screen" width="23%">
 </p>
 
-## What it does
+<a id="features"></a>
 
-- **Disc labels.** Two per A4 sheet, with a different design on each if you like. Print just one to use up a part-used sheet.
-- **Case inserts.** Front, back with track list, and your own text down both sides.
-- **Themes.** Nine to start from, restyling the discs and case in one tap.
-- **Templates.** Anniversary Disc: title, date, a framed photo and your track list.
-- **Your own style.** Fonts (including your own TTF, OTF or WOFF files), sizes, colours, patterns and pictures. Drag text to move it.
-- **Saved designs.** Keep them in the app, or download a backup file to move to another computer.
-- **Printing.** Print straight from the desktop app, or save a PDF.
-- **Alignment.** A test page and millimetre nudges for printers that are a little off.
+<h2><img src="assets/h-features.png" alt="Features" width="100%"></h2>
 
-## Paper
-
-| For | Paper |
+| | |
 | --- | --- |
-| Disc labels | Labels4U CD/DVD labels, 117 mm with 17 mm centre, 2 per A4 sheet |
-| Case inserts | HERMA 5036 jewel case inlay card, 151 x 118 mm |
+| **Disc labels** | Two per A4 sheet, with a different design on each. Print just one to use up a part-used sheet. |
+| **Case inserts** | Front, back with track list, and your own text down both sides. |
+| **Themes** | Nine to start from, restyling the discs and case in one tap. |
+| **Templates** | Ready-made layouts, starting with Anniversary Disc. |
+| **Your own style** | Fonts (including TTF, OTF or WOFF files), sizes, colours, patterns and pictures. Drag text to move it. |
+| **Saved designs** | Keep them in the app, or download a backup file to move to another computer. |
+| **Printing** | Print straight from the desktop app, or save a PDF. |
+| **Alignment** | A test page and millimetre nudges for printers that are a little off. |
 
-> **Early testing:** the positions on the sheet haven't been checked against real paper yet.
-> Print the test page on plain paper first.
+<a id="download"></a>
 
-## Get it
+<h2><img src="assets/h-download.png" alt="Download" width="100%"></h2>
 
 Download the newest version from the [Releases page](https://github.com/JesseOSteele/discPrint/releases).
 
@@ -57,23 +61,37 @@ Download the newest version from the [Releases page](https://github.com/JesseOSt
 - **Mac:** try to open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
 - **Linux:** run `chmod +x discPrint-*.AppImage`, then open it.
 
-## Printing
+<a id="printing"></a>
+
+<h2><img src="assets/h-printing.png" alt="Printing" width="100%"></h2>
+
+| For | Paper |
+| --- | --- |
+| Disc labels | Labels4U CD/DVD labels, 117 mm with 17 mm centre, 2 per A4 sheet |
+| Case inserts | HERMA 5036 jewel case inlay card, 151 x 118 mm |
+
+> **Early testing:** the positions on the sheet haven't been checked against real paper yet.
+> Print the test page on plain paper first.
+
+### How to print
 
 1. In the desktop app, click **Print**. Or click **Save PDF** and print the file.
 2. Print at **100% / Actual size** on A4 with borderless printing turned off.
 3. If it's out, open the **Print** tab, save the test page and enter how far to move.
 
-## Share a template
+<a id="templates"></a>
+
+<h2><img src="assets/h-templates.png" alt="Templates" width="100%"></h2>
+
+**Anniversary Disc** is built in: title, date, a framed photo and your track list.
+
+### Share your own
 
 1. Design it, swapping any names, dates and songs for placeholders.
 2. Open **Saved**, name it and click **Save template file**.
 3. Click **Submit it on GitHub** and attach the file.
 
 Accepted templates appear in a later release. See [templates](templates/README.md).
-
-## Also from me
-
-[jobBench](https://github.com/JesseOSteele/jobBench) is a small, private tracker for repair and making jobs: clients, parts, time and pay.
 
 ## Contributing
 
@@ -93,3 +111,7 @@ Actions page. GitHub builds the three apps and publishes them as a pre-release.
 Copyright (C) 2026 Jesse Steele. discPrint is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version. See [LICENSE](LICENSE). The bundled fonts and jsPDF keep their own licences.
+
+<p align="center">
+  <a href="https://github.com/JesseOSteele/jobBench"><img src="assets/also-jobbench.png" alt="Also from me: jobBench, a tracker for repair jobs, parts, time and pay" width="100%"></a>
+</p>
