@@ -73,7 +73,7 @@ Accepted templates appear in a later release. See [templates](templates/README.m
 
 ## Also from me
 
-[JobBench](https://github.com/JesseOSteele/JobBench) is a small, private tracker for repair and making jobs: clients, parts, time and pay.
+[jobBench](https://github.com/JesseOSteele/jobBench) is a small, private tracker for repair and making jobs: clients, parts, time and pay.
 
 ## Contributing
 
