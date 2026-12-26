@@ -73,8 +73,8 @@ const P=()=>({bg:'#2b2a72',bg2:'#8d86e8',pattern:'none',zoom:100,px:0,py:0});
 const disc0=()=>({...P(),title:T('Christmas Mix 2026',9,0,-32),sub:T('Example disc',6,0,32,{bold:false}),extra:T('',5,32,0,{bold:false})});
 const DEF={
  top:disc0(),bottom:{...disc0(),same:true},
- front:{...P(),title:T('Christmas Mix 2026',11,0,-41),sub:T('Example disc',7,0,45,{bold:false}),extra:T('',6,0,0)},
- back:{...P(),title:T('Christmas Mix 2026',7,0,-47,{align:'left'}),tracks:T('Opening song\nSecond song\nThird song',4.2,0,-36,{bold:false,align:'left'})},
+ front:{...P(),title:T('Christmas Mix 2026',11,0,-41),sub:T('Example disc',7,0,45,{bold:false}),extra:T('',6,0,0),side:T('',4.3,0,0,{bold:false,shadow:false}),inset:false},
+ back:{...P(),numbers:true,title:T('Christmas Mix 2026',7,0,-47,{align:'left'}),tracks:T('Opening song\nSecond song\nThird song',4.2,0,-36,{bold:false,align:'left'})},
  spine:{bg:'#2b2a72',left:T('Example disc – Christmas Mix 2026',3.8,0,0,{shadow:false}),right:T('Example disc – Christmas Mix 2026',3.8,0,0,{shadow:false}),flipL:false,flipR:false},
  which:'both'
 };
@@ -83,7 +83,7 @@ function merge(d,s){if(s==null)return d;for(const k in d){if(d[k]&&typeof d[k]==
 let S=clone(DEF);
 let SET={strip:30,off:{disc:{x:0,y:0},case:{x:0,y:0}}};
 try{merge(SET,JSON.parse(localStorage.getItem('discPrintSet')||'null'))}catch(e){}
-let IMG={},FILES={},mode='disc',hits=[];
+let IMG={},FILES={},mode='disc',hits=[],previewing=false;
 /* millimetres on an A4 page */
 const DISC={cx:105,cy:[84.5,212.5],r:58.5,hole:8.5};
 const CASE={x:29.5,front:28,back:151,w:151,h:118,spine:6.5};
@@ -131,17 +131,23 @@ function disc(c,key,cy){
 function inserts(c){
   const {x,front,back,w,h,spine}=CASE,strip=Math.min(40,Math.max(0,SET.strip)),fx=x+strip,fw=w-strip;
   const F=S.front,B=S.back,Sp=S.spine;
-  c.save();c.beginPath();c.rect(fx,front,fw,h);c.clip();c.fillStyle=F.bg;c.fillRect(fx,front,fw,h);image(c,'front',F,fx,front,fw,h);
+  c.save();c.beginPath();c.rect(fx,front,fw,h);c.clip();c.fillStyle=F.bg;c.fillRect(fx,front,fw,h);
+  if(F.inset){pattern(c,F,fx,front,fw,h);const pw=Math.min(115.4,fw-6),ph=pw*.75,ix=fx+(fw-pw)/2,iy=front+21;
+    if(IMG.front){c.save();c.beginPath();c.rect(ix,iy,pw,ph);c.clip();image(c,'front',{...F,pattern:'none'},ix,iy,pw,ph);c.restore()}
+    else if(previewing){c.fillStyle='#e8e8ed';c.fillRect(ix,iy,pw,ph);put(c,{font:'Helvetica',bold:false,colour:'#6e6e73',align:'center',shadow:false},'Your photo here',ix+pw/2,iy+ph/2,pw,5)}}
+  else image(c,'front',F,fx,front,fw,h);
   for(const e of [F.title,F.sub,F.extra])lines(c,e,fx+fw/2,front+h/2,fw-10);
   c.restore();
+  if(F.side.text&&strip>5){const e=F.side;c.save();c.beginPath();c.rect(x,front,strip,h);c.clip();c.fillStyle=F.bg;c.fillRect(x,front,strip,h);
+    c.translate(x+strip/2,front+h/2);c.rotate(-Math.PI/2);put(c,{...e,align:'center'},e.text.replace(/\n/g,' '),e.x,e.y,h-8);c.restore()}
   const bx=x+spine,bw=w-2*spine,mid=bx+bw/2;
   c.save();c.beginPath();c.rect(bx,back,bw,h);c.clip();c.fillStyle=B.bg;c.fillRect(bx,back,bw,h);image(c,'back',B,bx,back,bw,h);
   lines(c,B.title,mid,back+h/2,bw-14);
   const t=B.tracks,list=t.text.split('\n').map(s=>s.trim()).filter(Boolean),mw=bw-14;
   if(list.length)hits.push({e:t,x:bx+7+t.x,y:back+h/2+t.y-t.size,w:mw,h:Math.min(70,list.length*t.size*1.45)});
-  const cols=list.length>16?2:1,per=Math.ceil(list.length/cols),y0=back+h/2+t.y,step=Math.min(t.size*1.45,(back+h-5-y0)/Math.max(per-1,1));
+  const cols=list.length>22?2:1,per=Math.ceil(list.length/cols),y0=back+h/2+t.y,step=Math.min(t.size*1.45,(back+h-5-y0)/Math.max(per-1,1));
   const colw=mw/cols,shift=t.align==='left'?0:t.align==='right'?colw-2:colw/2;
-  list.forEach((s,i)=>put(c,t,`${i+1}. ${s}`,bx+7+t.x+Math.floor(i/per)*colw+shift,y0+(i%per)*step,colw-3,Math.min(t.size,step*.85)));
+  list.forEach((s,i)=>put(c,t,(B.numbers?`${i+1}. `:'')+s,bx+7+t.x+Math.floor(i/per)*colw+shift,y0+(i%per)*step,colw-3,Math.min(t.size,step*.85)));
   c.restore();
   [[x,Sp.left,Sp.flipL?1:-1],[x+w-spine,Sp.right,Sp.flipR?-1:1]].forEach(([sx,e,dir])=>{
     c.save();c.beginPath();c.rect(sx,back,spine,h);c.clip();c.fillStyle=Sp.bg;c.fillRect(sx,back,spine,h);
@@ -158,6 +164,19 @@ function guides(c,test){
     c.setLineDash([2,1.5]);[[x+SET.strip,front],[x+spine,back],[x+w-spine,back]].forEach(([lx,y])=>{c.beginPath();c.moveTo(lx,y);c.lineTo(lx,y+h);c.stroke()});}
   c.restore();
 }
+function anniversary(){
+  const ink={font:'Helvetica',colour:'#111111',shadow:false},plain={...ink,bold:false};
+  const name='The Name & Name Compilation',when='Month Year – Year (I)',line=`${name}  —  ${when}`;
+  const t=clone(DEF);for(const k of ['top','front','back','spine'])t[k].bg='#ffffff';
+  Object.assign(t.top.title,ink,{text:'Name & Name',size:8,y:-32});Object.assign(t.top.sub,plain,{text:when,size:4.5,y:32});
+  Object.assign(t.front,{inset:true});
+  Object.assign(t.front.title,ink,{text:name,size:6,y:-51});Object.assign(t.front.sub,plain,{text:when,size:3.9,y:-44});
+  Object.assign(t.front.side,plain,{text:line});t.front.extra.colour='#111111';
+  Object.assign(t.back,{numbers:false});Object.assign(t.back.title,ink,{text:''});
+  Object.assign(t.back.tracks,plain,{text:Array(20).fill('Song title / Artist').join('\n'),size:4.06,x:-3.5,y:-52});
+  for(const e of [t.spine.left,t.spine.right])Object.assign(e,plain,{text:line,size:3.6});
+  t.which=S.which;return t;
+}
 function artwork(c){
   if(mode==='disc'){if(S.which!=='bottom')disc(c,'top',DISC.cy[0]);if(S.which!=='top')disc(c,'bottom',DISC.cy[1])}else inserts(c);
 }
@@ -167,6 +186,7 @@ function page(canvas,dpi,kind,region){
   const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.scale(k,k);c.translate(-rx,-ry);
   const o=SET.off[mode];
   c.save();if(kind!=='preview')c.translate(o.x,o.y);
+  previewing=kind==='preview';
   if(kind!=='test')artwork(c);
   if(kind!=='print')guides(c,kind==='test');
   if(kind==='test'){
@@ -179,7 +199,7 @@ function page(canvas,dpi,kind,region){
   c.restore();
 }
 const PARTS={disc:[['top','Top disc'],['bottom','Bottom disc']],case:[['front','Front'],['back','Back'],['spine','Sides']]};
-const ELS={top:[['title','Title'],['sub','Subtitle'],['extra','Extra']],front:[['title','Title'],['sub','Subtitle'],['extra','Extra']],back:[['title','Title'],['tracks','Tracks']],spine:[['left','Left side'],['right','Right side']]};
+const ELS={top:[['title','Title'],['sub','Subtitle'],['extra','Extra']],front:[['title','Title'],['sub','Subtitle'],['extra','Extra'],['side','Side strip']],back:[['title','Title'],['tracks','Tracks']],spine:[['left','Left side'],['right','Right side']]};
 ELS.bottom=ELS.top;
 let part={disc:'top',case:'front'},tab='themes',elKey='title',whole=false,region;
 function regionFor(){
@@ -258,6 +278,10 @@ const chips=(list,cur,fn)=>el('div',{className:'chips'},...list.map(([v,t])=>btn
 
 const VIEW={
  themes(box){
+  box.append(el('h2',{textContent:'Templates'}),el('p',{textContent:'A template sets the whole layout and replaces your words. Your pictures stay.'}));
+  let sure=false;
+  box.append(el('div',{className:'row'},btn('Anniversary Disc',null,e=>{if(!sure){sure=true;e.target.textContent='Tap again to replace your words';return}
+    S=anniversary();mode='case';part.case='front';build();say('Anniversary Disc loaded. Edit the words under Text.')})),el('h2',{textContent:'Themes'}));
   box.append(el('p',{textContent:'A theme restyles the discs and case in one tap. Your words and pictures stay.'}));
   const g=el('div',{className:'themes'});
   THEMES.forEach(t=>{const i=el('i');i.style.background=t[4];i.style.borderColor=t[1];const b=btn('',null,()=>applyTheme(t));b.append(i,t[0]);g.append(b)});
@@ -283,6 +307,8 @@ const VIEW={
   if(k==='spine'){bind(box,'Side colour',p,'bg','color');return}
   const f=el('input',{type:'file',accept:'image/*'});field(box,IMG[k]?'Swap the picture':'Add a picture',f);
   f.onchange=async()=>{const file=f.files[0];if(!file)return;try{IMG[k]=await toImage(file);FILES[k]=file;build()}catch(x){say("That picture couldn't be opened. Try a JPEG or PNG.")}};
+  if(k==='front'){const r=el('div',{className:'row'});tick(r,'Framed photo below the title',p,'inset');box.append(r)}
+  if(k==='back'){const r=el('div',{className:'row'});tick(r,'Number the tracks',p,'numbers');box.append(r)}
   if(IMG[k]){
    bind(box,'Zoom',p,'zoom','range',{min:50,max:300,step:1});bind(box,'Left or right',p,'px','range',{min:-80,max:80,step:.5});bind(box,'Up or down',p,'py','range',{min:-80,max:80,step:.5});
    box.append(el('div',{className:'row'},btn('Remove picture',null,()=>{delete IMG[k];delete FILES[k];build()})));

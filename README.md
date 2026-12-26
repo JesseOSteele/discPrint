@@ -25,6 +25,7 @@ It is free software. Your designs stay on your own computer.
 - **Disc labels.** Two per A4 sheet, with a different design on each if you like. Print just one to use up a part-used sheet.
 - **Case inserts.** Front, back with track list, and your own text down both sides.
 - **Themes.** Nine to start from, restyling the discs and case in one tap.
+- **Templates.** Anniversary Disc: title, date, a framed photo and your track list.
 - **Your own style.** Fonts (including your own TTF, OTF or WOFF files), sizes, colours, patterns and pictures. Drag text to move it.
 - **Saved designs.** Keep them in the app, or download a backup file to move to another computer.
 - **Alignment.** A test page and millimetre nudges for printers that are a little off.
