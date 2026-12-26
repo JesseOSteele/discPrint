@@ -12,7 +12,8 @@
   <a href="#download"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#printing"><b>Printing</b></a> &nbsp;·&nbsp;
   <a href="#templates"><b>Templates</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/JesseOSteele/jobBench"><b>jobBench</b></a>
+  <a href="https://github.com/JesseOSteele/jobBench"><b>jobBench</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/JesseOSteele/wayPrint"><b>wayPrint</b></a>
 </p>
 
 discPrint is a small app for making your own CD labels and jewel case inserts on HERMA and Labels4U paper.
@@ -114,4 +115,5 @@ GNU General Public License as published by the Free Software Foundation, either 
 
 <p align="center">
   <a href="https://github.com/JesseOSteele/jobBench"><img src="assets/also-jobbench.png" alt="Also from me: jobBench, a tracker for repair jobs, parts, time and pay" width="100%"></a>
+  <a href="https://github.com/JesseOSteele/wayPrint"><img src="assets/also-wayprint.png" alt="Also from me: wayPrint, design and print wayfinding signs and labels" width="100%"></a>
 </p>
